@@ -515,10 +515,12 @@
   let typingDeleting = false;
   let typingTimeout = null;
 
-  function applyLanguage(lang) {
+  function applyLanguage(lang, persist = true) {
     if (!TRANSLATIONS[lang]) return;
     currentLang = lang;
-    localStorage.setItem("brishti_lang", lang);
+    if (persist) {
+      localStorage.setItem("brishti_lang", lang);
+    }
     root.setAttribute("lang", lang);
 
     const dict = TRANSLATIONS[lang];
@@ -554,7 +556,8 @@
     btn.addEventListener("click", () => {
       const lang = btn.getAttribute("data-lang");
       if (lang && lang !== currentLang) {
-        applyLanguage(lang);
+        applyLanguage(lang, true);
+        hideWbPrompt("manual");
       }
     });
   });
@@ -594,7 +597,123 @@
     }
   }
 
-  applyLanguage(currentLang);
+  applyLanguage(currentLang, false);
+
+  /* ---------------------------------------------------------
+     6b. West Bengal Location Detection -> Bengali Prompt
+     --------------------------------------------------------- */
+  const wbPrompt = document.getElementById("wbPrompt");
+  const wbAccept = document.getElementById("wbAccept");
+  const wbDecline = document.getElementById("wbDecline");
+  const wbClose = document.getElementById("wbClose");
+
+  function showWbPrompt() {
+    if (!wbPrompt) return;
+    wbPrompt.classList.add("show");
+    wbPrompt.setAttribute("aria-hidden", "false");
+  }
+
+  function hideWbPrompt(reason) {
+    if (!wbPrompt) return;
+    wbPrompt.classList.remove("show");
+    wbPrompt.setAttribute("aria-hidden", "true");
+    if (reason) {
+      localStorage.setItem("brishti_wb_prompt", reason);
+    }
+  }
+
+  if (wbAccept) {
+    wbAccept.addEventListener("click", () => {
+      applyLanguage("bn", true);
+      hideWbPrompt("accepted");
+      showToast("বাংলা ভাষা চালু হয়েছে!");
+    });
+  }
+
+  if (wbDecline) {
+    wbDecline.addEventListener("click", () => {
+      hideWbPrompt("dismissed");
+    });
+  }
+
+  if (wbClose) {
+    wbClose.addEventListener("click", () => {
+      hideWbPrompt("dismissed");
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && wbPrompt && wbPrompt.classList.contains("show")) {
+      hideWbPrompt("dismissed");
+    }
+  });
+
+  async function fetchGeoWithTimeout(url, timeoutMs = 2800) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function isWestBengalGeo(data) {
+    if (!data || data.success === false) return false;
+    const region = String(data.region || data.regionName || "");
+    const city = String(data.city || "");
+    const regionCode = String(data.region_code || "").toUpperCase();
+    const country = String(data.country_code || data.countryCode || data.country || "").toUpperCase();
+    if (country && country !== "IN" && country !== "INDIA") return false;
+    return (
+      regionCode === "WB" ||
+      /west\s*bengal|bangla/i.test(region) ||
+      /kolkata|calcutta|howrah|siliguri|durgapur|asansol|medinipur|midnapore|bankura|bardhaman|burdwan|kharagpur|haldia|dubrajpur|birbhum|purulia|malda/i.test(city)
+    );
+  }
+
+  async function checkWestBengalVisitor() {
+    const forcePreview = new URLSearchParams(window.location.search).get("wb") === "1";
+    if (forcePreview) {
+      setTimeout(showWbPrompt, 450);
+      return;
+    }
+
+    const promptState = localStorage.getItem("brishti_wb_prompt");
+    if (promptState || currentLang !== "en") return;
+
+    const browserLangs = navigator.languages || [navigator.language || ""];
+    if (browserLangs.some((l) => /^bn\b/i.test(String(l)))) {
+      setTimeout(showWbPrompt, 600);
+      return;
+    }
+
+    const endpoints = [
+      "https://get.geojs.io/v1/ip/geo.json",
+      "https://ipwho.is/",
+      "https://ipapi.co/json/"
+    ];
+
+    let matched = false;
+    for (const url of endpoints) {
+      const geo = await fetchGeoWithTimeout(url, 3200);
+      if (isWestBengalGeo(geo)) {
+        matched = true;
+        break;
+      }
+    }
+
+    // Re-check in case visitor manually switched language while fetch was running
+    if (!localStorage.getItem("brishti_wb_prompt") && currentLang === "en" && matched) {
+      showWbPrompt();
+    }
+  }
+
+  checkWestBengalVisitor();
 
   /* ---------------------------------------------------------
      7. Mobile Drawer & Scroll Progress / Active Nav
