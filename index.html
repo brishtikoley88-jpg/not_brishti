@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brishti Koley — BCA Student, C & Java Programmer, AI Enthusiast</title>
+  <meta name="description" content="Portfolio of Brishti Koley from Dubrajpur, Bankura, West Bengal — 1st Year BCA Student at Midnapore College exploring Low-Level Programming, Competitive Programming, and AI Agents." />
+  <meta name="theme-color" content="#7209b7" />
+
+  <!-- Fonts: Latin + Devanagari (Hindi) + Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 3D Perspective Background Canvas & Ambient Orbs -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#hero" class="brand" aria-label="Brishti Koley Home">
+        <span class="brand-badge">BK</span>
+        <span class="brand-text" data-i18n="brand.name">Brishti Koley</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#profiles" data-i18n="nav.profiles">Profiles</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <!-- 3-Language Switcher: English (default), Hindi, Bengali -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" title="हिन्दी (Hindi)">हिं</button>
+          <button type="button" class="lang-btn" data-lang="bn" aria-pressed="false" title="বাংলা (Bengali)">বাং</button>
+        </div>
+
+        <!-- Day / Night Mode Toggle -->
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Day and Night mode" title="Switch Day / Night mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#education" data-i18n="nav.education">Education</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#profiles" data-i18n="nav.profiles">Profiles</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Building from Day 1 • Open to Mentors &amp; Coders</span>
+          </div>
+
+          <p class="hero-greeting" data-i18n="hero.greeting">Hello, World! I am</p>
+          <h1 class="hero-title">
+            <span class="gradient-text" data-i18n="hero.name">Brishti Koley</span>
+          </h1>
+
+          <div class="typing-wrap" aria-live="polite">
+            <span class="typing-prefix">&gt;_</span>
+            <span class="typing-text" id="typingText">Low-Level Programming &amp; C</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            1st Year BCA Student at Midnapore College, originally from Dubrajpur, Bankura (West Bengal). Mastering C &amp; Java fundamentals on the road to ACM ICPC and the modern era of AI Agents.
+          </p>
+
+          <div class="hero-meta-chips">
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="hero.location">Dubrajpur, Bankura &bull; Medinipur, WB</span>
+            </span>
+            <span class="meta-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span data-i18n="hero.college">BCA 1st Year &bull; Midnapore College</span>
+            </span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              <span data-i18n="hero.ctaConnect">Let’s Connect</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#profiles" class="btn btn-glass">
+              <span data-i18n="hero.ctaProfiles">Coding Profiles</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card glass-3d" data-tilt data-tilt-max="10">
+              <strong class="stat-value gradient-text">83% / A+</strong>
+              <span class="stat-label" data-i18n="hero.stat1">Science • Lego R.B.R.K</span>
+            </div>
+            <div class="stat-card glass-3d" data-tilt data-tilt-max="10">
+              <strong class="stat-value gradient-text" data-i18n="hero.stat2Val">1st Year</strong>
+              <span class="stat-label" data-i18n="hero.stat2">BCA at Midnapore College</span>
+            </div>
+            <div class="stat-card glass-3d" data-tilt data-tilt-max="10">
+              <strong class="stat-value gradient-text">C &amp; Java</strong>
+              <span class="stat-label" data-i18n="hero.stat3">Core Tech Stack</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Portrait Stage -->
+        <div class="hero-visual reveal">
+          <div class="portrait-stage" data-tilt data-tilt-max="14">
+            <div class="portrait-ring ring-outer" aria-hidden="true"></div>
+            <div class="portrait-ring ring-inner" aria-hidden="true"></div>
+
+            <div class="portrait-card">
+              <div class="portrait-glow" aria-hidden="true"></div>
+              <img
+                src="assets/brishti-photo.jpg"
+                alt="Brishti Koley"
+                class="portrait-img"
+                loading="eager"
+              />
+            </div>
+
+            <div class="portrait-caption">
+              <span class="caption-name">Brishti Koley</span>
+              <span class="caption-role" data-i18n="hero.photoBadge">CS Enthusiast &bull; Future AI Builder</span>
+            </div>
+
+            <!-- Floating 3D Depth Badges -->
+            <div class="float-badge badge-top" aria-hidden="true">
+              <span class="badge-icon">&lt;/&gt;</span>
+              <span data-i18n="hero.badgeTop">ACM ICPC Goal</span>
+            </div>
+            <div class="float-badge badge-bottom" aria-hidden="true">
+              <span class="badge-icon">&#10022;</span>
+              <span data-i18n="hero.badgeBottom">Women in Tech</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="about.tag">01 // About Me</span>
+          <h2 class="section-title" data-i18n="about.title">Mastering the Machine, Eyeing the Future</h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- 3D Terminal Card -->
+          <div class="code-card glass-3d reveal" data-tilt data-tilt-max="8">
+            <div class="code-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="code-filename">journey.c</span>
+            </div>
+            <pre class="code-body"><code><span class="c-kw">#include</span> <span class="c-str">&lt;stdio.h&gt;</span>
+
+<span class="c-type">int</span> <span class="c-fn">main</span>(<span class="c-type">void</span>) {
+  <span class="c-type">const char</span> *name = <span class="c-str">"Brishti Koley"</span>;
+  <span class="c-type">const char</span> *origin = <span class="c-str">"Dubrajpur, Bankura"</span>;
+  <span class="c-type">const char</span> *college = <span class="c-str">"Midnapore College"</span>;
+  <span class="c-type">const char</span> *goal = <span class="c-str">"ACM ICPC &amp; AI Agents"</span>;
+
+  <span class="c-fn">printf</span>(<span class="c-str">"%s | %s -> %s\n"</span>, name, origin, goal);
+  <span class="c-kw">return</span> <span class="c-num">0</span>;
+}</code></pre>
+            <div class="code-footer">
+              <span data-i18n="about.codeNote">Status: Learning fast &amp; building from the ground up</span>
+            </div>
+          </div>
+
+          <!-- Narrative Card -->
+          <div class="about-copy glass-3d reveal" data-tilt data-tilt-max="5">
+            <p data-i18n="about.p1">
+              Hi, I’m Brishti Koley, a first-year Computer Science enthusiast based in Medinipur, building my tech journey from the ground up. Right now, I’m focused on mastering the fundamentals by diving deep into Low-Level Programming and Competitive Programming. Proficient in C and expanding my skills in Java, I’m sharpening my algorithmic thinking with my sights set on competing in prestigious contests like the ACM ICPC.
+            </p>
+            <p data-i18n="about.p2">
+              While I love understanding how machines work under the hood, I’m equally excited about where tech is headed. Alongside my core studies, I’m eager to explore Software Development, AI &amp; Machine Learning, and the rapidly evolving world of AI Agents.
+            </p>
+            <p data-i18n="about.p3">
+              As a young woman in tech, I’m driven to learn fast, break barriers, and make my mark in the modern era of AI. Always open to connecting with fellow coders, seniors, and mentors — let’s build and grow together!
+            </p>
+
+            <div class="interest-pills">
+              <span class="pill" data-i18n="about.int1">Low-Level Programming</span>
+              <span class="pill" data-i18n="about.int2">Competitive Programming</span>
+              <span class="pill" data-i18n="about.int3">ACM ICPC Aspirant</span>
+              <span class="pill" data-i18n="about.int4">Software Development</span>
+              <span class="pill" data-i18n="about.int5">AI &amp; Machine Learning</span>
+              <span class="pill" data-i18n="about.int6">AI Agents</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & ROOTS SECTION -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="edu.tag">02 // Education &amp; Roots</span>
+          <h2 class="section-title" data-i18n="edu.title">Academic Foundation</h2>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card glass-3d reveal" data-tilt data-tilt-max="9">
+            <div class="edu-badge current" data-i18n="edu.currentBadge">Currently Studying</div>
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3 data-i18n="edu.collegeName">Midnapore College</h3>
+            <p class="edu-degree" data-i18n="edu.collegeDegree">Bachelor of Computer Applications (BCA) — 1st Year</p>
+            <p class="edu-meta" data-i18n="edu.collegeLoc">Medinipur, West Bengal, India</p>
+            <p class="edu-desc" data-i18n="edu.collegeDesc">
+              Diving deep into Computer Science fundamentals, C &amp; Java programming, data structures, and algorithmic problem solving.
+            </p>
+          </article>
+
+          <article class="edu-card glass-3d reveal" data-tilt data-tilt-max="9">
+            <div class="edu-badge grade" data-i18n="edu.schoolBadge">Grade A+ &bull; 83%</div>
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3 data-i18n="edu.schoolName">Lego R.B.R.K Vidyapith</h3>
+            <p class="edu-degree" data-i18n="edu.schoolDegree">Early &amp; Higher Secondary Education — Science Stream</p>
+            <p class="edu-meta" data-i18n="edu.schoolLoc">Bankura District, West Bengal</p>
+            <p class="edu-desc" data-i18n="edu.schoolDesc">
+              Built a disciplined academic foundation in Science &amp; Mathematics, achieving Grade A+ (83%).
+            </p>
+          </article>
+
+          <article class="edu-card glass-3d reveal" data-tilt data-tilt-max="9">
+            <div class="edu-badge origin" data-i18n="edu.originBadge">Hometown</div>
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3 data-i18n="edu.originName">Dubrajpur, Bankura</h3>
+            <p class="edu-degree" data-i18n="edu.originDegree">West Bengal, India</p>
+            <p class="edu-meta" data-i18n="edu.originLoc">Roots &amp; Inspiration</p>
+            <p class="edu-desc" data-i18n="edu.originDesc">
+              Proudly representing my hometown in Bankura as I grow as a young woman in technology and connect across India and beyond.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="skills.tag">03 // Skills &amp; Strengths</span>
+          <h2 class="section-title" data-i18n="skills.title">Core Languages &amp; Leadership</h2>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Technical Skills -->
+          <div class="skill-group glass-3d reveal" data-tilt data-tilt-max="6">
+            <div class="group-header">
+              <span class="group-icon">&lt;/&gt;</span>
+              <div>
+                <h3 data-i18n="skills.techTitle">Programming Stack</h3>
+                <p data-i18n="skills.techSub">Current Languages</p>
+              </div>
+            </div>
+
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-top">
+                  <span class="skill-name" data-i18n="skills.cName">C (Programming Language)</span>
+                  <span class="skill-tag" data-i18n="skills.cTag">Core Foundation</span>
+                </div>
+                <p class="skill-note" data-i18n="skills.cDesc">Memory-level understanding, pointers, structured logic, and low-level problem solving.</p>
+                <div class="skill-bar"><span style="--w: 88%"></span></div>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-top">
+                  <span class="skill-name" data-i18n="skills.javaName">Java</span>
+                  <span class="skill-tag" data-i18n="skills.javaTag">Expanding Stack</span>
+                </div>
+                <p class="skill-note" data-i18n="skills.javaDesc">Object-oriented programming, clean design patterns, and competitive coding practice.</p>
+                <div class="skill-bar"><span style="--w: 76%"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leadership & People Skills -->
+          <div class="skill-group glass-3d reveal" data-tilt data-tilt-max="6">
+            <div class="group-header">
+              <span class="group-icon">&#9733;</span>
+              <div>
+                <h3 data-i18n="skills.leadTitle">Leadership &amp; Collaboration</h3>
+                <p data-i18n="skills.leadSub">Human-Centered Strengths</p>
+              </div>
+            </div>
+
+            <div class="soft-skills-grid">
+              <div class="soft-card">
+                <span class="soft-dot"></span>
+                <div>
+                  <h4 data-i18n="skills.s1">Leadership</h4>
+                  <p data-i18n="skills.s1Desc">Taking initiative and guiding peers with clarity and energy.</p>
+                </div>
+              </div>
+              <div class="soft-card">
+                <span class="soft-dot"></span>
+                <div>
+                  <h4 data-i18n="skills.s2">Collaborative Leadership</h4>
+                  <p data-i18n="skills.s2Desc">Empowering teams through shared ownership and open dialogue.</p>
+                </div>
+              </div>
+              <div class="soft-card">
+                <span class="soft-dot"></span>
+                <div>
+                  <h4 data-i18n="skills.s3">Teamwork</h4>
+                  <p data-i18n="skills.s3Desc">Working cohesively with fellow coders, classmates, and mentors.</p>
+                </div>
+              </div>
+              <div class="soft-card">
+                <span class="soft-dot"></span>
+                <div>
+                  <h4 data-i18n="skills.s4">Management</h4>
+                  <p data-i18n="skills.s4Desc">Organizing study goals, time, and collaborative activities effectively.</p>
+                </div>
+              </div>
+              <div class="soft-card soft-card-wide">
+                <span class="soft-dot"></span>
+                <div>
+                  <h4 data-i18n="skills.s5">Community Outreach</h4>
+                  <p data-i18n="skills.s5Desc">Connecting communities, encouraging learners, and growing together in tech.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="projects.tag">04 // Projects &amp; Future Builds</span>
+          <h2 class="section-title" data-i18n="projects.title">Production Lab</h2>
+        </div>
+
+        <div class="projects-banner glass-3d reveal" data-tilt data-tilt-max="5">
+          <div class="banner-glow" aria-hidden="true"></div>
+          <div class="coming-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="projects.badge">In Progress &bull; Day 1 Energy</span>
+          </div>
+          <h3 class="banner-headline gradient-text" data-i18n="projects.headline">
+            Stay tuned for my growth and production-ready applications!
+          </h3>
+          <p class="banner-desc" data-i18n="projects.desc">
+            I have just begun my hands-on coding journey. Right now, I am locking down core algorithms and low-level CS fundamentals so that every upcoming project I ship here is clean, reliable, and production-ready.
+          </p>
+
+          <div class="roadmap-grid">
+            <div class="roadmap-card">
+              <span class="roadmap-step">01</span>
+              <h4 data-i18n="projects.r1Title">Low-Level &amp; C/Java Utilities</h4>
+              <p data-i18n="projects.r1Desc">CLI tools, memory-aware data structures, and foundational systems exercises.</p>
+              <span class="roadmap-status" data-i18n="projects.soon">Coming Soon</span>
+            </div>
+            <div class="roadmap-card">
+              <span class="roadmap-step">02</span>
+              <h4 data-i18n="projects.r2Title">DSA &amp; ACM ICPC Vault</h4>
+              <p data-i18n="projects.r2Desc">Curated competitive programming solutions and algorithmic benchmarks.</p>
+              <span class="roadmap-status" data-i18n="projects.soon">Coming Soon</span>
+            </div>
+            <div class="roadmap-card">
+              <span class="roadmap-step">03</span>
+              <h4 data-i18n="projects.r3Title">AI, ML &amp; AI Agents</h4>
+              <p data-i18n="projects.r3Desc">Intelligent, real-world web apps powered by modern machine learning and agentic workflows.</p>
+              <span class="roadmap-status" data-i18n="projects.soon">Coming Soon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CODING PROFILES SECTION -->
+    <section class="section" id="profiles">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="profiles.tag">05 // Coding Profiles</span>
+          <h2 class="section-title" data-i18n="profiles.title">Follow My Journey Live</h2>
+          <p class="section-lead" data-i18n="profiles.note">
+            I started my coding journey yesterday — these profiles are brand new with zero submissions yet, so keep an eye on them for my upcoming commits, problem streaks, and contest updates!
+          </p>
+        </div>
+
+        <div class="profiles-grid">
+          <!-- GitHub -->
+          <a href="https://github.com/brishtikoley88-jpg" target="_blank" rel="noopener noreferrer" class="profile-card glass-3d reveal" data-tilt data-tilt-max="11">
+            <div class="profile-top">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-1.95c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </div>
+              <span class="watch-badge" data-i18n="profiles.watch">Watch for Updates</span>
+            </div>
+            <h3>GitHub</h3>
+            <p class="handle">@brishtikoley88-jpg</p>
+            <p class="profile-sub" data-i18n="profiles.githubDesc">Repositories, code experiments &amp; future production builds.</p>
+            <span class="profile-cta" data-i18n="profiles.visit">Visit Profile &rarr;</span>
+          </a>
+
+          <!-- LeetCode -->
+          <a href="https://leetcode.com/u/not_brishti/" target="_blank" rel="noopener noreferrer" class="profile-card glass-3d reveal" data-tilt data-tilt-max="11">
+            <div class="profile-top">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.48 2.65a1.2 1.2 0 0 1 1.7 1.7L9.36 10.17a3.2 3.2 0 0 0 0 4.52l5.82 5.82a1.2 1.2 0 0 1-1.7 1.7l-5.82-5.82a5.6 5.6 0 0 1 0-7.92l5.82-5.82zm4.87 4.7a1.2 1.2 0 0 1 0 1.7l-2.6 2.6h4.85a1.2 1.2 0 1 1 0 2.4h-4.85l2.6 2.6a1.2 1.2 0 1 1-1.7 1.7l-4.65-4.65a1.2 1.2 0 0 1 0-1.7l4.65-4.65a1.2 1.2 0 0 1 1.7 0z"/></svg>
+              </div>
+              <span class="watch-badge" data-i18n="profiles.watch">Watch for Updates</span>
+            </div>
+            <h3>LeetCode</h3>
+            <p class="handle">u/not_brishti</p>
+            <p class="profile-sub" data-i18n="profiles.leetcodeDesc">Data structures, algorithms &amp; daily problem-solving track.</p>
+            <span class="profile-cta" data-i18n="profiles.visit">Visit Profile &rarr;</span>
+          </a>
+
+          <!-- CodeChef -->
+          <a href="https://www.codechef.com/users/not_brishti" target="_blank" rel="noopener noreferrer" class="profile-card glass-3d reveal" data-tilt data-tilt-max="11">
+            <div class="profile-top">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/><path d="M5 14a4 4 0 0 1-.8-7.92A5 5 0 0 1 14 4a5 5 0 0 1 5.8 2.08A4 4 0 0 1 19 14H5z"/><path d="M9 17h6"/></svg>
+              </div>
+              <span class="watch-badge" data-i18n="profiles.watch">Watch for Updates</span>
+            </div>
+            <h3>CodeChef</h3>
+            <p class="handle">@not_brishti</p>
+            <p class="profile-sub" data-i18n="profiles.codechefDesc">Starters contests, C/Java speed coding &amp; rating growth.</p>
+            <span class="profile-cta" data-i18n="profiles.visit">Visit Profile &rarr;</span>
+          </a>
+
+          <!-- Codeforces -->
+          <a href="https://codeforces.com/profile/not_brishti" target="_blank" rel="noopener noreferrer" class="profile-card glass-3d reveal" data-tilt data-tilt-max="11">
+            <div class="profile-top">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="10" width="4" height="11" rx="1"/><rect x="10" y="4" width="4" height="17" rx="1"/><rect x="17" y="7" width="4" height="14" rx="1"/></svg>
+              </div>
+              <span class="watch-badge" data-i18n="profiles.watch">Watch for Updates</span>
+            </div>
+            <h3>Codeforces</h3>
+            <p class="handle">not_brishti</p>
+            <p class="profile-sub" data-i18n="profiles.codeforcesDesc">Competitive programming rounds &amp; ACM ICPC preparation.</p>
+            <span class="profile-cta" data-i18n="profiles.visit">Visit Profile &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag" data-i18n="contact.tag">06 // Let’s Connect</span>
+          <h2 class="section-title" data-i18n="contact.title">Build &amp; Grow Together</h2>
+          <p class="section-lead" data-i18n="contact.lead">
+            Always open to connecting with fellow coders, seniors, and mentors. Reach out directly via phone, email, or LinkedIn!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <!-- Phone Card -->
+            <div class="contact-card glass-3d" data-tilt data-tilt-max="7">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label" data-i18n="contact.phoneLabel">Phone (Mobile)</span>
+                <a href="tel:+918509504371" class="contact-value">8509504371</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="8509504371" aria-label="Copy phone number" title="Copy">
+                <span data-i18n="contact.copy">Copy</span>
+              </button>
+            </div>
+
+            <!-- Email Card -->
+            <div class="contact-card glass-3d" data-tilt data-tilt-max="7">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                <a href="mailto:brishtikoley88@gmail.com" class="contact-value">brishtikoley88@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="brishtikoley88@gmail.com" aria-label="Copy email address" title="Copy">
+                <span data-i18n="contact.copy">Copy</span>
+              </button>
+            </div>
+
+            <!-- LinkedIn Card -->
+            <a href="https://www.linkedin.com/in/notbrishti/" target="_blank" rel="noopener noreferrer" class="contact-card glass-3d" data-tilt data-tilt-max="7">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-value">linkedin.com/in/notbrishti</span>
+              </div>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+
+            <!-- Location Card -->
+            <div class="contact-card glass-3d" data-tilt data-tilt-max="7">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label" data-i18n="contact.locLabel">Location</span>
+                <span class="contact-value" data-i18n="contact.locValue">Dubrajpur, Bankura &bull; Medinipur, West Bengal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form -->
+          <form class="contact-form glass-3d reveal" id="contactForm" data-tilt data-tilt-max="4">
+            <h3 data-i18n="contact.formTitle">Send a Quick Note</h3>
+            <p class="form-sub" data-i18n="contact.formSub">Opens your email client pre-addressed to brishtikoley88@gmail.com.</p>
+
+            <label class="field">
+              <span data-i18n="contact.nameField">Your Name</span>
+              <input type="text" id="senderName" required placeholder="e.g. Ananya Sen" />
+            </label>
+
+            <label class="field">
+              <span data-i18n="contact.msgField">Message</span>
+              <textarea id="senderMsg" rows="4" required placeholder="Hi Brishti, let's connect and build together!"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-primary full-width">
+              <span data-i18n="contact.sendBtn">Send Email</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-badge">BK</span>
+        <span data-i18n="footer.copy">&copy; 2026 Brishti Koley &bull; Dubrajpur, Bankura &amp; Medinipur, West Bengal</span>
+      </div>
+      <div class="footer-right">
+        <span class="footer-note" data-i18n="footer.note">Crafted with C, Java &amp; AI curiosity</span>
+        <a href="#hero" class="back-top" aria-label="Back to top">&#8593;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
