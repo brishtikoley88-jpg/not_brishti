@@ -1480,6 +1480,100 @@ html[data-theme="day"] .handle {
   transform: translateY(-3px);
 }
 
+/* WEST BENGAL LANGUAGE PROMPT */
+.wb-prompt {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: min(360px, calc(100vw - 28px));
+  padding: 20px;
+  border-radius: 20px;
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 0.32s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease;
+}
+
+.wb-prompt.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.wb-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.wb-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.wb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sky-aqua);
+  margin-bottom: 8px;
+}
+
+html[data-theme="day"] .wb-badge {
+  color: var(--vivid-royal);
+}
+
+.wb-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-right: 24px;
+  margin-bottom: 6px;
+}
+
+.wb-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.wb-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-actions .btn {
+  flex: 1 1 auto;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  border-radius: 12px;
+}
+
+@media (max-width: 520px) {
+  .wb-prompt {
+    right: 14px;
+    left: 14px;
+    bottom: 14px;
+    width: auto;
+  }
+}
+
 /* TOAST */
 .toast {
   position: fixed;
